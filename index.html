@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✨ Disney Adult Transformation ✨</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Quicksand:wght@400;600;700&display=swap');
+
+  :root {
+    --castle-blue: #1a3a6b;
+    --magic-purple: #6b3fa0;
+    --fairy-gold: #f5c542;
+    --pixie-pink: #ff69b4;
+    --enchanted-teal: #2dd4bf;
+    --wish-blue: #60a5fa;
+    --aurora-rose: #f472b6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #1a1a4e, #24243e);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: white;
+  }
+
+  /* ===== STARS BACKGROUND ===== */
+  .stars {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  }
+  .star {
+    position: absolute;
+    width: 3px; height: 3px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--dur) ease-in-out infinite alternate;
+  }
+  @keyframes twinkle {
+    0% { opacity: 0.15; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.3); }
+  }
+
+  /* ===== SPARKLE PARTICLES ===== */
+  .sparkles {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden;
+  }
+  .sparkle {
+    position: absolute;
+    font-size: 18px;
+    animation: floatUp var(--dur) linear infinite;
+    opacity: 0;
+  }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translateY(100vh) rotate(0deg); }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-10vh) rotate(360deg); }
+  }
+
+  /* ===== MAIN CONTAINER ===== */
+  .main {
+    position: relative; z-index: 2;
+    max-width: 800px; margin: 0 auto;
+    padding: 40px 20px 60px;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    text-align: center;
+    margin-bottom: 30px;
+    animation: fadeDown 1s ease-out;
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .header h1 {
+    font-family: 'Berkshire Swash', cursive;
+    font-size: 3.2rem;
+    background: linear-gradient(135deg, var(--fairy-gold), var(--pixie-pink), var(--wish-blue), var(--fairy-gold));
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 4s ease-in-out infinite;
+    text-shadow: none;
+    filter: drop-shadow(0 0 20px rgba(245,197,66,0.3));
+  }
+  @keyframes shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  .header .subtitle {
+    font-size: 1.1rem;
+    color: var(--fairy-gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 6px;
+    opacity: 0.85;
+  }
+
+  /* ===== PHOTO FRAME ===== */
+  .photo-section {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+    animation: fadeIn 1.2s ease-out 0.3s both;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .castle-frame {
+    position: relative;
+    width: 380px;
+    border-radius: 24px;
+    padding: 8px;
+    background: linear-gradient(135deg, var(--fairy-gold), var(--pixie-pink), var(--magic-purple), var(--wish-blue), var(--fairy-gold));
+    background-size: 400% 400%;
+    animation: borderShimmer 6s ease-in-out infinite;
+    box-shadow:
+      0 0 30px rgba(245,197,66,0.3),
+      0 0 60px rgba(255,105,180,0.2),
+      0 0 90px rgba(107,63,160,0.15);
+  }
+  @keyframes borderShimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  .castle-frame img {
+    width: 100%;
+    border-radius: 18px;
+    display: block;
+  }
+
+  /* Crown overlay */
+  .crown {
+    position: absolute;
+    top: -45px; left: 50%; transform: translateX(-50%);
+    font-size: 60px;
+    filter: drop-shadow(0 4px 12px rgba(245,197,66,0.6));
+    animation: crownBounce 2s ease-in-out infinite;
+    z-index: 5;
+  }
+  @keyframes crownBounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-8px); }
+  }
+
+  /* Wand sparkle near photo */
+  .wand {
+    position: absolute;
+    right: -30px; top: 20%;
+    font-size: 50px;
+    animation: wandWave 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 12px rgba(245,197,66,0.5));
+  }
+  @keyframes wandWave {
+    0%, 100% { transform: rotate(-10deg); }
+    50% { transform: rotate(15deg); }
+  }
+  .wand-trail {
+    position: absolute;
+    right: -15px; top: 18%;
+    width: 60px; height: 120px;
+    pointer-events: none;
+  }
+  .wand-spark {
+    position: absolute;
+    font-size: 14px;
+    animation: sparkBurst var(--dur) ease-out infinite;
+    opacity: 0;
+  }
+  @keyframes sparkBurst {
+    0% { opacity: 1; transform: translate(0,0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0); }
+  }
+
+  /* ===== DISNEY CREDENTIALS CARD ===== */
+  .credentials {
+    background: linear-gradient(135deg, rgba(26,58,107,0.7), rgba(107,63,160,0.5));
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(245,197,66,0.3);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 25px;
+    animation: fadeIn 1.2s ease-out 0.6s both;
+  }
+  .credentials h2 {
+    font-family: 'Berkshire Swash', cursive;
+    font-size: 1.6rem;
+    color: var(--fairy-gold);
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .badge-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .badge {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  .badge:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(107,63,160,0.3);
+  }
+  .badge .icon { font-size: 32px; margin-bottom: 6px; }
+  .badge .label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.6);
+  }
+  .badge .value {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: white;
+    margin-top: 2px;
+  }
+
+  /* ===== ANNUAL PASS ===== */
+  .annual-pass {
+    background: linear-gradient(135deg, #1c1c4e, #3a1c6b, #1c3a6b);
+    border: 2px solid var(--fairy-gold);
+    border-radius: 18px;
+    padding: 25px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 1.2s ease-out 0.9s both;
+    margin-bottom: 25px;
+  }
+  .annual-pass::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 20px,
+      rgba(245,197,66,0.03) 20px,
+      rgba(245,197,66,0.03) 40px
+    );
+  }
+  .pass-header {
+    font-family: 'Berkshire Swash', cursive;
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--fairy-gold);
+    margin-bottom: 4px;
+    position: relative;
+  }
+  .pass-title {
+    font-family: 'Berkshire Swash', cursive;
+    font-size: 1.8rem;
+    background: linear-gradient(90deg, var(--fairy-gold), #fff, var(--fairy-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .pass-type {
+    display: inline-block;
+    background: var(--fairy-gold);
+    color: #1a1a4e;
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 18px;
+    border-radius: 20px;
+    position: relative;
+  }
+  .pass-details {
+    margin-top: 15px;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+    position: relative;
+  }
+  .pass-details span { color: var(--fairy-gold); font-weight: 700; }
+
+  /* ===== PARK HISTORY ===== */
+  .park-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+    animation: fadeIn 1.2s ease-out 1.2s both;
+  }
+  .stat-card {
+    background: linear-gradient(180deg, rgba(245,197,66,0.15), rgba(107,63,160,0.2));
+    border: 1px solid rgba(245,197,66,0.2);
+    border-radius: 16px;
+    padding: 18px 10px;
+    text-align: center;
+  }
+  .stat-card .num {
+    font-family: 'Berkshire Swash', cursive;
+    font-size: 2rem;
+    color: var(--fairy-gold);
+  }
+  .stat-card .desc {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 4px;
+  }
+
+  /* ===== DISNEY PLAYLIST ===== */
+  .playlist {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 25px;
+    animation: fadeIn 1.2s ease-out 1.4s both;
+  }
+  .playlist h3 {
+    font-family: 'Berkshire Swash', cursive;
+    color: var(--fairy-gold);
+    font-size: 1.1rem;
+    margin-bottom: 14px;
+  }
+  .song {
+    display: flex; align-items: center; gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.85rem;
+  }
+  .song:last-child { border-bottom: none; }
+  .song .song-icon { font-size: 20px; }
+  .song .song-title { flex: 1; }
+  .song .song-plays { color: rgba(255,255,255,0.4); font-size: 0.75rem; }
+
+  /* ===== BUMPER STICKER WALL ===== */
+  .stickers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 25px;
+    animation: fadeIn 1.2s ease-out 1.6s both;
+  }
+  .sticker {
+    background: linear-gradient(135deg, var(--magic-purple), var(--castle-blue));
+    border: 2px solid var(--fairy-gold);
+    border-radius: 30px;
+    padding: 8px 16px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    transition: all 0.3s;
+  }
+  .sticker:hover {
+    transform: scale(1.08) rotate(-2deg);
+    box-shadow: 0 4px 20px rgba(245,197,66,0.3);
+  }
+
+  /* ===== QUOTE SECTION ===== */
+  .quote-section {
+    text-align: center;
+    padding: 30px 20px;
+    animation: fadeIn 1.2s ease-out 1.8s both;
+  }
+  .quote-section .quote {
+    font-family: 'Berkshire Swash', cursive;
+    font-size: 1.4rem;
+    background: linear-gradient(90deg, var(--fairy-gold), var(--pixie-pink), var(--wish-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.6;
+  }
+  .quote-section .attr {
+    color: rgba(255,255,255,0.4);
+    font-size: 0.8rem;
+    margin-top: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ===== CASTLE SILHOUETTE ===== */
+  .castle-silhouette {
+    text-align: center;
+    font-size: 80px;
+    opacity: 0.15;
+    margin: 20px 0 0;
+    animation: fadeIn 2s ease-out 2s both;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 500px) {
+    .header h1 { font-size: 2.2rem; }
+    .castle-frame { width: 300px; }
+    .badge-grid { grid-template-columns: 1fr; }
+    .park-stats { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- Sparkle particles -->
+<div class="sparkles" id="sparkles"></div>
+
+<div class="main">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>✨ Disney Adult ✨</h1>
+    <div class="subtitle">Where Dreams Don't Have an Age Limit</div>
+  </div>
+
+  <!-- Photo with Disney overlays -->
+  <div class="photo-section">
+    <div class="castle-frame">
+      <!-- Crown -->
+      <div class="crown">👑</div>
+      <img src="Gemini_Generated_Brian.png" alt="Disney Royalty" />
+      <!-- Wand -->
+      <div class="wand">🪄</div>
+      <div class="wand-trail" id="wandTrail"></div>
+    </div>
+  </div>
+
+  <!-- Credentials -->
+  <div class="credentials">
+    <h2>🏰 Disney Credentials 🏰</h2>
+    <div class="badge-grid">
+      <div class="badge">
+        <div class="icon">🎢</div>
+        <div class="label">Favorite Ride</div>
+        <div class="value">Space Mountain</div>
+      </div>
+      <div class="badge">
+        <div class="icon">🧁</div>
+        <div class="label">Snack of Choice</div>
+        <div class="value">Dole Whip</div>
+      </div>
+      <div class="badge">
+        <div class="icon">🦁</div>
+        <div class="label">Spirit Movie</div>
+        <div class="value">Ratatouille</div>
+      </div>
+      <div class="badge">
+        <div class="icon">🐭</div>
+        <div class="label">Character BFF</div>
+        <div class="value">Baymax</div>
+      </div>
+      <div class="badge">
+        <div class="icon">🎆</div>
+        <div class="label">Favorite Show</div>
+        <div class="value">Fantasmic!</div>
+      </div>
+      <div class="badge">
+        <div class="icon">👕</div>
+        <div class="label">Spirit Jersey Color</div>
+        <div class="value">Iridescent Purple</div>
+      </div>
+      <div class="badge">
+        <div class="icon">🍽️</div>
+        <div class="label">Dream Dinner</div>
+        <div class="value">Be Our Guest</div>
+      </div>
+      <div class="badge">
+        <div class="icon">🎵</div>
+        <div class="label">Shower Anthem</div>
+        <div class="value">Let It Go</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Annual Pass -->
+  <div class="annual-pass">
+    <div class="pass-header">✦ Walt Disney World ✦</div>
+    <div class="pass-title">Annual Passholder</div>
+    <div class="pass-type">✨ Pixie Dust Tier ✨</div>
+    <div class="pass-details">
+      Member since <span>birth, basically</span> · Visits this year: <span>47</span><br/>
+      Status: <span>Knows every Hidden Mickey location</span>
+    </div>
+  </div>
+
+  <!-- Park Stats -->
+  <div class="park-stats">
+    <div class="stat-card">
+      <div class="num">347</div>
+      <div class="desc">Park Visits</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">12k</div>
+      <div class="desc">Churros Consumed</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">∞</div>
+      <div class="desc">Times Cried at Up</div>
+    </div>
+  </div>
+
+  <!-- Playlist -->
+  <div class="playlist">
+    <h3>🎶 On Repeat</h3>
+    <div class="song">
+      <div class="song-icon">🧊</div>
+      <div class="song-title">Let It Go – Idina Menzel</div>
+      <div class="song-plays">4,291 plays</div>
+    </div>
+    <div class="song">
+      <div class="song-icon">🌊</div>
+      <div class="song-title">How Far I'll Go – Moana</div>
+      <div class="song-plays">3,847 plays</div>
+    </div>
+    <div class="song">
+      <div class="song-icon">🏔️</div>
+      <div class="song-title">Surface Pressure – Encanto</div>
+      <div class="song-plays">2,918 plays</div>
+    </div>
+    <div class="song">
+      <div class="song-icon">🪞</div>
+      <div class="song-title">Reflection – Mulan</div>
+      <div class="song-plays">2,105 plays</div>
+    </div>
+    <div class="song">
+      <div class="song-icon">⭐</div>
+      <div class="song-title">A Whole New World – Aladdin</div>
+      <div class="song-plays">1,743 plays</div>
+    </div>
+  </div>
+
+  <!-- Bumper Stickers -->
+  <div class="stickers">
+    <div class="sticker">🏰 My Other Car is a Monorail</div>
+    <div class="sticker">✨ Pixie Dust Powered</div>
+    <div class="sticker">🐭 I Speak Fluent Disney</div>
+    <div class="sticker">🎆 I'd Rather Be at Epcot</div>
+    <div class="sticker">👸 Disney Prince Loading...</div>
+    <div class="sticker">🍦 Will Dole Whip for Compliments</div>
+    <div class="sticker">🎢 Space Mountain > Meetings</div>
+    <div class="sticker">🗺️ Disney Trip Fund: 97% of Income</div>
+    <div class="sticker">🦆 If Found, Return to Magic Kingdom</div>
+  </div>
+
+  <!-- Quote -->
+  <div class="quote-section">
+    <div class="quote">"All our dreams can come true, if we have the courage to pursue them."</div>
+    <div class="attr">— Walt Disney</div>
+  </div>
+
+  <div class="castle-silhouette">🏰</div>
+</div>
+
+<script>
+  // Generate stars
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.setProperty('--dur', (1.5 + Math.random() * 3) + 's');
+    s.style.animationDelay = Math.random() * 3 + 's';
+    s.style.width = s.style.height = (1.5 + Math.random() * 3) + 'px';
+    starsEl.appendChild(s);
+  }
+
+  // Generate sparkle particles
+  const sparklesEl = document.getElementById('sparkles');
+  const emojis = ['✨','⭐','💫','🌟','✦','❋','🪄','💛','💜'];
+  for (let i = 0; i < 30; i++) {
+    const sp = document.createElement('div');
+    sp.className = 'sparkle';
+    sp.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    sp.style.left = Math.random() * 100 + '%';
+    sp.style.setProperty('--dur', (6 + Math.random() * 10) + 's');
+    sp.style.animationDelay = Math.random() * 12 + 's';
+    sp.style.fontSize = (12 + Math.random() * 16) + 'px';
+    sparklesEl.appendChild(sp);
+  }
+
+  // Wand sparks
+  const trail = document.getElementById('wandTrail');
+  for (let i = 0; i < 8; i++) {
+    const ws = document.createElement('div');
+    ws.className = 'wand-spark';
+    ws.textContent = '✨';
+    ws.style.setProperty('--dur', (1 + Math.random() * 2) + 's');
+    ws.style.setProperty('--tx', (-20 + Math.random() * 40) + 'px');
+    ws.style.setProperty('--ty', (-30 + Math.random() * 60) + 'px');
+    ws.style.left = Math.random() * 100 + '%';
+    ws.style.top = Math.random() * 100 + '%';
+    ws.style.animationDelay = Math.random() * 3 + 's';
+    trail.appendChild(ws);
+  }
+</script>
+
+</body>
+</html>
